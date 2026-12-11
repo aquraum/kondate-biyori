@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>こんだて日和</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#calendar" aria-label="こんだて日和 ホーム"><span class="brand-mark">ご</span><span>こんだて日和<small>毎日のごはんを、軽やかに。</small></span></a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <button class="nav-item active" data-view="calendar"><span>▦</span>カレンダー</button>
+        <button class="nav-item" data-view="recipes"><span>♡</span>献立・レシピ</button>
+        <button class="nav-item" data-view="pantry"><span>▤</span>常備品</button>
+        <button class="nav-item" data-view="shopping"><span>✓</span>買い物メモ <b id="shopping-count" class="nav-count">0</b></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="household-avatar">わ</div><div><strong>わが家</strong><small>この端末に保存中</small></div><span class="sync-dot" title="端末内に保存"></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow" id="today-label"></p><h1 id="page-title">カレンダー</h1></div><button class="avatar-button" aria-label="プロフィール">わ</button></header>
+      <section id="calendar-view" class="view active-view">
+        <div class="calendar-toolbar"><div class="month-picker"><button id="prev-month" class="icon-button" aria-label="前の月">‹</button><h2 id="month-label"></h2><button id="next-month" class="icon-button" aria-label="次の月">›</button><button id="today-button" class="today-button">今日</button></div><div class="calendar-actions"><button id="print-calendar" class="secondary-button">印刷</button><button id="random-fill" class="primary-button"><span>✦</span> 空いている日に献立を入れる</button></div></div>
+        <div id="calendar-grid" class="calendar-grid" aria-label="月間カレンダー"></div>
+        <div class="calendar-footer"><span><i class="legend-today"></i>今日</span><span><i class="legend-meal"></i>献立あり</span><span class="mobile-hint">日付をタップして献立を登録</span></div>
+        <section class="below-calendar"><div><div class="section-heading"><div><p class="eyebrow">THIS WEEK</p><h2>今週の献立</h2></div><button class="text-button" id="go-today">今日に戻る →</button></div><div id="week-list" class="week-list"></div></div><aside class="tip-card"><div class="tip-icon">✿</div><p class="eyebrow">MEAL TIP</p><h3>献立を先に決めると、<br>買い物もスムーズ。</h3><p>レシピの材料から、買い物メモをまとめて作れます。</p><button class="text-button" data-nav="shopping">買い物メモを見る →</button></aside></section>
+      </section>
+
+      <section id="recipes-view" class="view"><div class="page-intro"><div><p class="eyebrow">YOUR COLLECTION</p><h2>わが家の献立リスト</h2><p>お気に入りの献立とレシピをまとめておけます。</p></div><button id="add-recipe" class="primary-button">＋ 献立を追加</button></div><div id="recipe-list" class="recipe-grid"></div></section>
+      <section id="pantry-view" class="view"><div class="page-intro"><div><p class="eyebrow">PANTRY</p><h2>わが家の常備品</h2><p>家にある調味料や食材を登録して、買い忘れを防ぎましょう。</p></div><button id="add-pantry" class="primary-button">＋ 常備品を追加</button></div><div class="pantry-summary"><span class="pantry-summary-icon">▤</span><span><strong id="pantry-summary-text">0品を登録中</strong><small>「買い足す」にすると買い物メモに追加されます</small></span></div><div id="pantry-list" class="pantry-list"></div></section>
+      <section id="shopping-view" class="view"><div class="page-intro"><div><p class="eyebrow">SHOPPING LIST</p><h2>買い物メモ</h2><p>献立の材料と、買い足したいものをひとまとめに。</p></div><button id="add-shopping" class="primary-button">＋ 品物を追加</button></div><div class="shopping-actions"><button id="make-shopping" class="secondary-button">カレンダーの献立から作る</button><span id="shopping-progress"></span></div><div class="shopping-card"><div class="shopping-card-heading"><strong>買うもの</strong><button id="clear-checked" class="text-button">購入済みを片付ける</button></div><div id="shopping-list"></div></div><p class="shopping-note">チェックした品物は、購入済みとして表示されます。</p></section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="メインメニュー"><button class="active" data-view="calendar"><span>▦</span>カレンダー</button><button data-view="recipes"><span>♡</span>献立</button><button data-view="pantry"><span>▤</span>常備品</button><button data-view="shopping"><span>✓</span>買い物</button></nav>
+
+  <dialog id="recipe-dialog"><form id="recipe-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">RECIPE</p><h2 id="recipe-dialog-title">献立を追加</h2></div><button type="button" class="close-button" data-close="recipe-dialog">×</button></div><input type="hidden" id="recipe-id"><label>献立名<input id="recipe-name" required placeholder="例：鮭の塩焼き"></label><label>材料 <small>1行に1品（分量も入力できます）</small><textarea id="recipe-ingredients" rows="5" placeholder="鮭 2切れ&#10;塩 少々&#10;レモン 1/2個"></textarea></label><label>作り方<textarea id="recipe-steps" rows="5" placeholder="作り方を入力"></textarea></label><div class="dialog-actions"><button type="button" id="delete-recipe" class="danger-button hidden">削除</button><button type="button" class="secondary-button" data-close="recipe-dialog">キャンセル</button><button class="primary-button" value="save">保存する</button></div></form></dialog>
+  <dialog id="detail-dialog"><div class="detail-dialog-body"><div class="dialog-head"><div><p class="eyebrow">RECIPE DETAILS</p><h2 id="detail-title"></h2></div><button type="button" class="close-button" data-close="detail-dialog">×</button></div><div id="detail-content"></div><div class="dialog-actions"><button id="edit-recipe" class="secondary-button">レシピを編集</button><button id="select-ingredients" class="secondary-button">材料を買い物メモへ</button><button type="button" class="primary-button" data-close="detail-dialog">閉じる</button></div></div></dialog>
+  <dialog id="ingredients-dialog"><form id="ingredients-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">SHOPPING</p><h2 id="ingredients-title">買い物メモに追加</h2></div><button type="button" class="close-button" data-close="ingredients-dialog">×</button></div><p class="ingredient-prompt">家にない材料にチェックを入れてください。</p><div id="ingredient-options" class="ingredient-options"></div><div class="dialog-actions"><button type="button" class="secondary-button" data-close="ingredients-dialog">キャンセル</button><button class="primary-button" value="add">選んだ材料を追加</button></div></form></dialog>
+  <dialog id="assign-dialog"><form id="assign-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">MEAL PLAN</p><h2 id="assign-title">日付の献立</h2></div><button type="button" class="close-button" data-close="assign-dialog">×</button></div><input type="hidden" id="assign-date"><label>献立を選ぶ<select id="assign-recipe"><option value="">献立なし</option></select></label><div class="dialog-actions"><button type="button" id="remove-meal" class="danger-button">予定を削除</button><button type="button" class="secondary-button" data-close="assign-dialog">キャンセル</button><button class="primary-button" value="save">保存する</button></div></form></dialog>
+  <dialog id="pantry-dialog"><form id="pantry-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">PANTRY</p><h2 id="pantry-dialog-title">常備品を追加</h2></div><button type="button" class="close-button" data-close="pantry-dialog">×</button></div><input type="hidden" id="pantry-id"><label>品名<input id="pantry-name" required placeholder="例：しょうゆ"></label><label>分類<select id="pantry-category"><option>調味料</option><option>食材</option><option>乾物・缶詰</option><option>その他</option></select></label><div class="dialog-actions"><button type="button" id="delete-pantry" class="danger-button hidden">削除</button><button type="button" class="secondary-button" data-close="pantry-dialog">キャンセル</button><button class="primary-button" value="save">保存する</button></div></form></dialog>
+  <dialog id="shopping-dialog"><form id="shopping-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">SHOPPING</p><h2>買うものを追加</h2></div><button type="button" class="close-button" data-close="shopping-dialog">×</button></div><label>品名<input id="shopping-name" required placeholder="例：牛乳"></label><label>メモ・数量<input id="shopping-quantity" placeholder="例：1本"></label><div class="dialog-actions"><button type="button" class="secondary-button" data-close="shopping-dialog">キャンセル</button><button class="primary-button" value="save">追加する</button></div></form></dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js');</script>
+</body>
+</html>
